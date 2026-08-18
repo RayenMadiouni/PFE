@@ -1,0 +1,52 @@
+/* ═══════════════════════════════════════════════════
+   PRODUITS — styles spécifiques à la page
+   (tout le reste vit dans common.css)
+   ═══════════════════════════════════════════════════ */
+
+/* 8 colonnes : largeur minimale plus grande pour que le
+   scroll horizontal prenne le relais sans écraser les cellules */
+.table-wrap table{
+  min-width:760px;
+}
+
+/* Vignette photo produit (fond blanc : packshots studio) */
+.product-thumb{
+  width:44px;
+  height:44px;
+  border-radius:10px;
+  object-fit:contain;
+  background:#fff;
+  border:1px solid var(--surface2);
+  display:block;
+}
+
+.product-thumb-empty{
+  background:var(--surface2);
+}
+
+/* Badge de catégorie neutre */
+.cat-badge{
+  padding:3px 10px;
+  border-radius:999px;
+  font-size:11px;
+  background:var(--surface2);
+  color:var(--muted);
+  white-space:nowrap;
+}
+
+/* Note produit (étoile SVG + valeur) */
+.rating{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  font-family:var(--mono);
+  font-size:12px;
+}
+
+.rating .icon{
+  width:13px;
+  height:13px;
+  color:#E8A33D;
+  fill:#E8A33D;
+  stroke:#E8A33D;
+}

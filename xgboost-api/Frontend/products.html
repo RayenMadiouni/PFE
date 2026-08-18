@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mini ERP — Produits</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="common.css"/>
+  <link rel="stylesheet" href="products.css"/>
+</head>
+<body>
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon" aria-hidden="true">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    </div>
+    <div>
+      <div class="logo-text">Mini ERP</div>
+      <div class="logo-sub">v1.0 — ML Intégré</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav" aria-label="Navigation principale">
+    <div class="nav-section">Principal</div>
+    <a class="nav-item" href="Dashboard.html">
+      <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      Dashboard
+    </a>
+    <a class="nav-item active" href="products.html" aria-current="page">
+      <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+      Produits
+    </a>
+    <a class="nav-item" href="clients.html">
+      <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Clients
+    </a>
+    <div class="nav-section">Intelligence</div>
+    <a class="nav-item" href="predictions.html">
+      <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="15" x2="23" y2="15"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="15" x2="4" y2="15"/></svg>
+      Recommandations ML
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="api-status">
+      <span class="status-dot"></span>
+      <span>API ML connectée</span>
+    </div>
+  </div>
+</aside>
+<div class="main">
+  <header class="header">
+    <div class="header-left">
+      <button class="menu-btn" onclick="toggleSidebar()" aria-label="Ouvrir le menu">
+        <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <span class="header-title">Gestion des Produits</span>
+    </div>
+    <div class="header-right">
+      <button class="btn btn-primary" onclick="openModal()">
+        <svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span class="btn-label">Ajouter produit</span>
+      </button>
+    </div>
+  </header>
+  <main class="content">
+    <div class="search-bar">
+      <div class="search-box">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="search-input" type="text" id="search" placeholder="Rechercher un produit..." aria-label="Rechercher un produit" oninput="filterProducts()"/>
+      </div>
+      <button class="btn btn-outline" onclick="loadProducts()">
+        <svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        <span class="btn-label">Actualiser</span>
+      </button>
+    </div>
+    <div class="table-card">
+      <div class="table-header">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="table-title">Liste des produits</div>
+          <span class="count-badge" id="count">0</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Photo</th>
+              <th>Nom</th>
+              <th>Catégorie</th>
+              <th>Prix TND</th>
+              <th>Stock</th>
+              <th>Ventes 30j</th>
+              <th>Croissance</th>
+              <th>Note</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tbody">
+            <tr class="sk-row"><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td></tr>
+            <tr class="sk-row"><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td></tr>
+            <tr class="sk-row"><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td></tr>
+            <tr class="sk-row"><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- MODAL AJOUT PRODUIT -->
+<div class="modal-overlay" id="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-product">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title-product">Ajouter un produit</div>
+      <button class="modal-close" onclick="closeModal()" aria-label="Fermer">×</button>
+    </div>
+    <div class="modal-body">
+
+      <div class="modal-section">
+        <div class="modal-section-title">Identité</div>
+        <div class="modal-grid">
+          <div class="form-group full">
+            <label for="p-name">Nom du produit</label>
+            <input type="text" id="p-name" placeholder="ex: Samsung Galaxy A54"/>
+          </div>
+          <div class="form-group">
+            <label for="p-cat">Catégorie</label>
+            <input type="text" id="p-cat" placeholder="ex: Téléphonie"/>
+          </div>
+          <div class="form-group">
+            <label for="p-season">Saison</label>
+            <select id="p-season">
+              <option value="summer">Été</option>
+              <option value="winter">Hiver</option>
+              <option value="spring">Printemps</option>
+              <option value="fall">Automne</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">Prix &amp; marge</div>
+        <div class="modal-grid">
+          <div class="form-group">
+            <label for="p-price">Prix unitaire (TND)</label>
+            <input type="number" id="p-price" step="0.01" placeholder="0.00"/>
+          </div>
+          <div class="form-group">
+            <label for="p-cost">Prix de revient (TND)</label>
+            <input type="number" id="p-cost" step="0.01" placeholder="0.00"/>
+          </div>
+          <div class="form-group">
+            <label for="p-margin">Marge (%)</label>
+            <input type="number" id="p-margin" step="0.1" placeholder="0"/>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">Stock</div>
+        <div class="modal-grid">
+          <div class="form-group">
+            <label for="p-stock">Stock actuel</label>
+            <input type="number" id="p-stock" placeholder="0"/>
+          </div>
+          <div class="form-group">
+            <label for="p-days">Jours de stock restants</label>
+            <input type="number" id="p-days" step="0.1" placeholder="0"/>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">Ventes</div>
+        <div class="modal-grid">
+          <div class="form-group">
+            <label for="p-s7">Ventes 7j</label>
+            <input type="number" id="p-s7" step="0.1" placeholder="0"/>
+          </div>
+          <div class="form-group">
+            <label for="p-s30">Ventes 30j</label>
+            <input type="number" id="p-s30" step="0.1" placeholder="0"/>
+          </div>
+          <div class="form-group">
+            <label for="p-s90">Ventes 90j</label>
+            <input type="number" id="p-s90" step="0.1" placeholder="0"/>
+          </div>
+          <div class="form-group">
+            <label for="p-growth">Taux de croissance</label>
+            <input type="number" id="p-growth" step="0.01" placeholder="ex: 0.15"/>
+          </div>
+          <div class="form-group">
+            <label for="p-month">Mois</label>
+            <input type="number" id="p-month" min="1" max="12" placeholder="1 – 12"/>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">Qualité</div>
+        <div class="modal-grid">
+          <div class="form-group">
+            <label for="p-rating">Note (/ 5)</label>
+            <input type="number" id="p-rating" step="0.1" min="0" max="5" placeholder="0 – 5"/>
+          </div>
+          <div class="form-group">
+            <label for="p-reviews">Nombre d'avis</label>
+            <input type="number" id="p-reviews" placeholder="0"/>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal()">Annuler</button>
+      <button class="btn btn-primary" onclick="addProduct()">Ajouter</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="products.js"></script>
+</body>
+</html>

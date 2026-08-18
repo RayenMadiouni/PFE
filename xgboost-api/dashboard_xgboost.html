@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard XGBoost — Recommandations E-commerce</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#f8f7f5;--surface:#ffffff;--surface2:#f2f1ef;
+      --border:rgba(0,0,0,0.08);--text:#1a1a1a;--muted:#666;
+      --growth:#1D9E75;--growth-bg:#E1F5EE;
+      --stock:#185FA5;--stock-bg:#E6F1FB;
+      --promo:#993C1D;--promo-bg:#FAECE7;
+      --accent:#7F77DD;--accent-bg:#EEEDFE;
+      --font:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+    }
+    @media(prefers-color-scheme:dark){
+      :root{
+        --bg:#0f0f11;--surface:#1a1a1f;--surface2:#222228;
+        --border:rgba(255,255,255,0.07);--text:#f0f0f2;--muted:#888899;
+        --growth:#2dd4a0;--growth-bg:rgba(45,212,160,0.12);
+        --stock:#60a5fa;--stock-bg:rgba(96,165,250,0.12);
+        --promo:#ff8a6b;--promo-bg:rgba(255,107,74,0.12);
+        --accent:#9b94f7;--accent-bg:rgba(127,119,221,0.12);
+      }
+    }
+    body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;padding:2rem}
+    .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem}
+    .header-left h1{font-size:20px;font-weight:600;letter-spacing:-0.3px}
+    .header-left p{font-size:13px;color:var(--muted);margin-top:3px}
+    .api-badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:5px 12px;color:var(--muted)}
+    .pulse{width:7px;height:7px;border-radius:50%;background:var(--growth);animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:1.5rem}
+    .metric{background:var(--surface2);border-radius:10px;padding:1.1rem 1.2rem}
+    .metric-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:8px}
+    .metric-value{font-size:26px;font-weight:600;font-family:var(--mono)}
+    .metric-sub{font-size:11px;color:var(--muted);margin-top:5px}
+    .charts-row{display:grid;grid-template-columns:220px 1fr;gap:12px;margin-bottom:1.5rem}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem}
+    .card-title{font-size:11px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:1rem}
+    .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin-bottom:12px}
+    .legend span{display:flex;align-items:center;gap:5px}
+    .ldot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+    .form-section{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem}
+    .form-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem}
+    .form-title{font-size:14px;font-weight:500}
+    .form-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:1.25rem}
+    .form-group label{display:block;font-size:11px;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.3px}
+    .form-group input,.form-group select{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--text);font-family:var(--font);outline:none;transition:border-color 0.15s}
+    .form-group input:focus,.form-group select:focus{border-color:var(--accent)}
+    .form-group select option{background:var(--surface2)}
+    .btn-predict{background:var(--accent);border:none;border-radius:8px;padding:10px 22px;font-size:13px;font-weight:500;color:#fff;cursor:pointer;font-family:var(--font);transition:opacity 0.15s,transform 0.1s;display:inline-flex;align-items:center;gap:7px}
+    .btn-predict:hover{opacity:0.88}
+    .btn-predict:active{transform:scale(0.98)}
+    .btn-predict:disabled{opacity:0.45;cursor:not-allowed}
+    .result-box{display:none;margin-top:1rem;border-radius:10px;padding:1.1rem 1.25rem;border-left:3px solid var(--accent);background:var(--surface2);animation:fadeIn 0.25s ease}
+    .result-box.show{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+    .result-label{font-size:17px;font-weight:600}
+    .result-conf{font-size:13px;color:var(--muted);margin-top:3px}
+    .result-rec{font-size:13px;color:var(--muted);max-width:380px;line-height:1.5}
+    .badge{padding:4px 11px;border-radius:6px;font-size:12px;font-weight:500;font-family:var(--mono);white-space:nowrap}
+    .badge-growth{background:var(--growth-bg);color:var(--growth)}
+    .badge-stock{background:var(--stock-bg);color:var(--stock)}
+    .badge-promo{background:var(--promo-bg);color:var(--promo)}
+    .error-box{display:none;background:rgba(220,60,60,0.07);border:1px solid rgba(220,60,60,0.2);border-radius:10px;padding:1rem;margin-top:1rem;font-size:13px;color:#c04040}
+    .error-box.show{display:block}
+    .history{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem}
+    .history-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+    .history-title{font-size:11px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px}
+    .btn-clear{background:transparent;border:1px solid var(--border);border-radius:6px;padding:4px 12px;font-size:12px;color:var(--muted);cursor:pointer;font-family:var(--font);transition:color 0.15s}
+    .btn-clear:hover{color:var(--text)}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th{text-align:left;padding:8px 12px;color:var(--muted);font-weight:400;border-bottom:1px solid var(--border);font-size:11px;text-transform:uppercase;letter-spacing:0.3px}
+    td{padding:11px 12px;border-bottom:1px solid var(--border);color:var(--text)}
+    tr:last-child td{border-bottom:none}
+    tr:hover td{background:rgba(127,119,221,0.03)}
+    .conf-bar{width:70px;height:3px;background:var(--border);border-radius:2px;margin-top:4px}
+    .conf-fill{height:100%;border-radius:2px}
+    .empty{text-align:center;padding:2.5rem;color:var(--muted);font-size:13px}
+    @media(max-width:860px){.metrics{grid-template-columns:repeat(2,1fr)}.charts-row{grid-template-columns:1fr}.form-grid{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>Recommandations produits — XGBoost</h1>
+    <p>Prédictions en temps réel connectées à l'API FastAPI</p>
+  </div>
+  <div class="api-badge"><span class="pulse"></span>http://127.0.0.1:8001/api/v1/predict</div>
+</div>
+
+<div class="metrics">
+  <div class="metric">
+    <div class="metric-label">Total prédictions</div>
+    <div class="metric-value" id="m-total">0</div>
+    <div class="metric-sub">depuis le démarrage</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label">Forte croissance</div>
+    <div class="metric-value" id="m-growth" style="color:var(--growth)">0</div>
+    <div class="metric-sub">HIGH_SALES_GROWTH</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label">Réapprovisionner</div>
+    <div class="metric-value" id="m-stock" style="color:var(--stock)">0</div>
+    <div class="metric-sub">INCREASE_STOCK</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label">Promotion</div>
+    <div class="metric-value" id="m-promo" style="color:var(--promo)">0</div>
+    <div class="metric-sub">PUT_ON_PROMOTION</div>
+  </div>
+</div>
+
+<div class="charts-row">
+  <div class="card">
+    <div class="card-title">Répartition</div>
+    <div class="legend">
+      <span><span class="ldot" style="background:#1D9E75"></span>Croissance</span>
+      <span><span class="ldot" style="background:#185FA5"></span>Stock</span>
+      <span><span class="ldot" style="background:#993C1D"></span>Promo</span>
+    </div>
+    <div style="position:relative;height:180px">
+      <canvas id="donut" role="img" aria-label="Répartition des décisions ML">Donut des décisions</canvas>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Évolution des confiances</div>
+    <div class="legend">
+      <span><span class="ldot" style="background:#7F77DD"></span>Score de confiance (%)</span>
+    </div>
+    <div style="position:relative;height:180px">
+      <canvas id="confline" role="img" aria-label="Historique des scores de confiance">Line chart confiance</canvas>
+    </div>
+  </div>
+</div>
+
+<div class="form-section">
+  <div class="form-header">
+    <div class="form-title">Tester une prédiction</div>
+    <button class="btn-predict" id="btn" onclick="doPrediction()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      Lancer la prédiction
+    </button>
+  </div>
+  <div class="form-grid">
+    <div class="form-group">
+      <label>Prix unitaire (TND)</label>
+      <input type="number" id="f-price" value="1299" step="0.01"/>
+    </div>
+    <div class="form-group">
+      <label>Prix de revient (TND)</label>
+      <input type="number" id="f-cost" value="950" step="0.01"/>
+    </div>
+    <div class="form-group">
+      <label>Stock actuel</label>
+      <input type="number" id="f-stock" value="8"/>
+    </div>
+    <div class="form-group">
+      <label>Jours de stock restants</label>
+      <input type="number" id="f-days" value="12" step="0.1"/>
+    </div>
+    <div class="form-group">
+      <label>Ventes 7 jours</label>
+      <input type="number" id="f-s7" value="25" step="0.1"/>
+    </div>
+    <div class="form-group">
+      <label>Ventes 30 jours</label>
+      <input type="number" id="f-s30" value="95" step="0.1"/>
+    </div>
+    <div class="form-group">
+      <label>Ventes 90 jours</label>
+      <input type="number" id="f-s90" value="280" step="0.1"/>
+    </div>
+    <div class="form-group">
+      <label>Note (/ 5)</label>
+      <input type="number" id="f-rating" value="4.3" step="0.1" min="0" max="5"/>
+    </div>
+    <div class="form-group">
+      <label>Nombre d'avis</label>
+      <input type="number" id="f-reviews" value="87"/>
+    </div>
+    <div class="form-group">
+      <label>Mois</label>
+      <input type="number" id="f-month" value="6" min="1" max="12"/>
+    </div>
+    <div class="form-group">
+      <label>Marge (%)</label>
+      <input type="number" id="f-margin" value="26.8" step="0.1"/>
+    </div>
+    <div class="form-group">
+      <label>Taux de croissance</label>
+      <input type="number" id="f-growth" value="0.85" step="0.01"/>
+    </div>
+    <div class="form-group">
+      <label>Catégorie</label>
+      <input type="text" id="f-cat" value="Electronique"/>
+    </div>
+    <div class="form-group">
+      <label>Saison</label>
+      <select id="f-season">
+        <option value="summer">Été</option>
+        <option value="winter">Hiver</option>
+        <option value="spring">Printemps</option>
+        <option value="fall">Automne</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="result-box" id="result-box">
+    <div>
+      <div class="result-label" id="res-label">—</div>
+      <div class="result-conf" id="res-conf">—</div>
+    </div>
+    <div class="result-rec" id="res-rec">—</div>
+    <span class="badge" id="res-badge">—</span>
+  </div>
+  <div class="error-box" id="error-box"></div>
+</div>
+
+<div class="history">
+  <div class="history-hdr">
+    <div class="history-title">Historique des prédictions</div>
+    <button class="btn-clear" onclick="clearHistory()">Vider</button>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Catégorie</th>
+        <th>Prix TND</th>
+        <th>Stock</th>
+        <th>Croissance</th>
+        <th>Décision</th>
+        <th>Confiance</th>
+        <th>Heure</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+</div>
+
+<script>
+const API = 'http://127.0.0.1:8001/api/v1/predict';
+let history = [], confHist = [];
+
+const LABELS = {
+  HIGH_SALES_GROWTH: 'Forte croissance',
+  INCREASE_STOCK: 'Réapprovisionner',
+  PUT_ON_PROMOTION: 'Promotion'
+};
+const BADGE = {
+  HIGH_SALES_GROWTH: 'badge-growth',
+  INCREASE_STOCK: 'badge-stock',
+  PUT_ON_PROMOTION: 'badge-promo'
+};
+const COLORS = {
+  HIGH_SALES_GROWTH: '#1D9E75',
+  INCREASE_STOCK: '#185FA5',
+  PUT_ON_PROMOTION: '#993C1D'
+};
+
+const donut = new Chart(document.getElementById('donut'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Croissance', 'Stock+', 'Promotion'],
+    datasets: [{ data: [0,0,0], backgroundColor: ['#1D9E75','#185FA5','#993C1D'], borderWidth: 0 }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, cutout: '68%',
+    plugins: { legend: { display: false } }
+  }
+});
+
+const confLine = new Chart(document.getElementById('confline'), {
+  type: 'line',
+  data: {
+    labels: [],
+    datasets: [{
+      label: 'Confiance',
+      data: [],
+      borderColor: '#7F77DD',
+      backgroundColor: 'rgba(127,119,221,0.08)',
+      borderWidth: 2,
+      pointBackgroundColor: '#7F77DD',
+      pointRadius: 4,
+      fill: true,
+      tension: 0.4
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: 'rgba(128,128,128,0.08)' }, ticks: { font: { size: 11 }, color: '#888' } },
+      y: { min: 0, max: 100, grid: { color: 'rgba(128,128,128,0.08)' }, ticks: { font: { size: 11 }, color: '#888', callback: v => v + '%' } }
+    }
+  }
+});
+
+async function doPrediction() {
+  const btn = document.getElementById('btn');
+  btn.disabled = true;
+  btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> En cours...';
+
+  document.getElementById('result-box').classList.remove('show');
+  document.getElementById('error-box').classList.remove('show');
+
+  const payload = {
+    unit_price: parseFloat(document.getElementById('f-price').value),
+    cost_price: parseFloat(document.getElementById('f-cost').value),
+    stock_qty: parseInt(document.getElementById('f-stock').value),
+    days_of_stock_remaining: parseFloat(document.getElementById('f-days').value),
+    sales_7d: parseFloat(document.getElementById('f-s7').value),
+    sales_30d: parseFloat(document.getElementById('f-s30').value),
+    sales_90d: parseFloat(document.getElementById('f-s90').value),
+    rating: parseFloat(document.getElementById('f-rating').value),
+    review_count: parseInt(document.getElementById('f-reviews').value),
+    month: parseInt(document.getElementById('f-month').value),
+    margin_pct: parseFloat(document.getElementById('f-margin').value),
+    sales_growth_rate: parseFloat(document.getElementById('f-growth').value),
+    category_enc: document.getElementById('f-cat').value,
+    season_enc: document.getElementById('f-season').value
+  };
+
+  try {
+    const res = await fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(JSON.stringify(err.detail));
+    }
+    const data = await res.json();
+    showResult(data, payload);
+  } catch(e) {
+    const el = document.getElementById('error-box');
+    el.textContent = 'Erreur : ' + e.message;
+    el.classList.add('show');
+  }
+
+  btn.disabled = false;
+  btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg> Lancer la prédiction';
+}
+
+function showResult(data, payload) {
+  const box = document.getElementById('result-box');
+  document.getElementById('res-label').textContent = LABELS[data.decision] || data.decision;
+  document.getElementById('res-conf').textContent = 'Confiance : ' + Math.round(data.confiance * 100) + '%';
+  document.getElementById('res-rec').textContent = data.recommandation;
+  const badge = document.getElementById('res-badge');
+  badge.textContent = data.decision;
+  badge.className = 'badge ' + (BADGE[data.decision] || '');
+  box.classList.add('show');
+  addHistory(data, payload);
+  updateMetrics();
+  updateCharts(data);
+}
+
+function addHistory(data, payload) {
+  const now = new Date();
+  const time = now.getHours() + ':' + String(now.getMinutes()).padStart(2,'0');
+  history.unshift({ cat: payload.category_enc, price: payload.unit_price, stock: payload.stock_qty, growth: payload.sales_growth_rate, decision: data.decision, conf: data.confiance, time });
+  confHist.push(Math.round(data.confiance * 100));
+  renderTable();
+}
+
+function renderTable() {
+  const tbody = document.getElementById('tbody');
+  if (!history.length) {
+    tbody.innerHTML = '<tr><td colspan="7"><div class="empty">Aucune prédiction. Remplis le formulaire ci-dessus !</div></td></tr>';
+    return;
+  }
+  tbody.innerHTML = history.map(h => `
+    <tr>
+      <td style="font-weight:500">${h.cat}</td>
+      <td style="font-family:var(--mono);font-size:12px">${h.price.toFixed(2)} TND</td>
+      <td>${h.stock}</td>
+      <td style="font-family:var(--mono);font-size:12px">${(h.growth * 100).toFixed(0)}%</td>
+      <td><span class="badge ${BADGE[h.decision]}">${LABELS[h.decision]}</span></td>
+      <td>
+        <span style="font-size:12px;color:var(--muted)">${Math.round(h.conf * 100)}%</span>
+        <div class="conf-bar"><div class="conf-fill" style="width:${Math.round(h.conf*100)}%;background:${COLORS[h.decision]}"></div></div>
+      </td>
+      <td style="color:var(--muted);font-family:var(--mono);font-size:12px">${h.time}</td>
+    </tr>
+  `).join('');
+}
+
+function updateMetrics() {
+  document.getElementById('m-total').textContent = history.length;
+  document.getElementById('m-growth').textContent = history.filter(h => h.decision === 'HIGH_SALES_GROWTH').length;
+  document.getElementById('m-stock').textContent = history.filter(h => h.decision === 'INCREASE_STOCK').length;
+  document.getElementById('m-promo').textContent = history.filter(h => h.decision === 'PUT_ON_PROMOTION').length;
+}
+
+function updateCharts(data) {
+  donut.data.datasets[0].data = [
+    history.filter(h => h.decision === 'HIGH_SALES_GROWTH').length,
+    history.filter(h => h.decision === 'INCREASE_STOCK').length,
+    history.filter(h => h.decision === 'PUT_ON_PROMOTION').length
+  ];
+  donut.update();
+  const last = confHist.slice(-12);
+  confLine.data.labels = last.map((_,i) => '#' + (confHist.length - last.length + i + 1));
+  confLine.data.datasets[0].data = last;
+  confLine.update();
+}
+
+function clearHistory() {
+  history = []; confHist = [];
+  renderTable(); updateMetrics();
+  donut.data.datasets[0].data = [0,0,0]; donut.update();
+  confLine.data.labels = []; confLine.data.datasets[0].data = []; confLine.update();
+}
+
+renderTable();
+</script>
+</body>
+</html>

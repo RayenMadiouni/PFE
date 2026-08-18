@@ -1,0 +1,40 @@
+# ── Python ────────────────────────────────────────────────
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# ── Secrets / configuration locale ────────────────────────
+# (clés API Groq, etc. — ne JAMAIS committer)
+.env
+.env.*
+*.local
+
+# ── Node / Expo (app mobile) ──────────────────────────────
+node_modules/
+.expo/
+.expo-shared/
+npm-debug.log*
+yarn-error.log*
+
+# ── RAG : caches et index regénérables ────────────────────
+RAG/.fastembed_cache/
+RAG/chroma_db/
+RAG/produits_source.db
+
+# ── Fichiers générés à l'exécution ────────────────────────
+*.log
+xgboost-api/image_update_report.json
+xgboost-api/scraped_history.json
+
+# ── IDE / Claude Code ─────────────────────────────────────
+.vscode/
+.idea/
+.claude/settings.local.json
+
+# ── Windows / OneDrive ────────────────────────────────────
+Thumbs.db
+Desktop.ini
+~$*

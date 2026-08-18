@@ -1,0 +1,102 @@
+{
+  "features": [
+    "unit_price",
+    "cost_price",
+    "stock_qty",
+    "days_of_stock_remaining",
+    "sales_7d",
+    "sales_30d",
+    "sales_90d",
+    "rating",
+    "review_count",
+    "month",
+    "margin_pct",
+    "sales_growth_rate",
+    "category_enc",
+    "season_enc",
+    "velocity_7d",
+    "accel_7v30",
+    "accel_30v90",
+    "stock_cover_30d",
+    "sell_through",
+    "markup_ratio",
+    "revenue_30d",
+    "review_per_sale",
+    "is_stockout",
+    "month_sin",
+    "month_cos"
+  ],
+  "results": {
+    "baseline_xgb_14feat": {
+      "accuracy": 0.9957083333333333,
+      "macro_f1": 0.9936331440885174
+    },
+    "xgb_tuned": {
+      "accuracy": 0.9955,
+      "macro_f1": 0.9934700462166964
+    },
+    "lgbm_tuned": {
+      "accuracy": 0.9960833333333333,
+      "macro_f1": 0.9936928615906867
+    },
+    "ensemble_soft_voting": {
+      "accuracy": 0.996625,
+      "macro_f1": 0.9946412482122932
+    },
+    "baseline_xgb_14feat_test": {
+      "accuracy": 0.9956666666666667,
+      "macro_f1": 0.9937347716788313
+    }
+  },
+  "winner": "ensemble_soft_voting",
+  "winner_classification_report": {
+    "HIGH_SALES_GROWTH": {
+      "precision": 0.9972592500311449,
+      "recall": 0.995770618236099,
+      "f1-score": 0.9965143781899664,
+      "support": 8039.0
+    },
+    "INCREASE_STOCK": {
+      "precision": 0.9853187919463087,
+      "recall": 0.9936548223350253,
+      "f1-score": 0.989469250210615,
+      "support": 2364.0
+    },
+    "PUT_ON_PROMOTION": {
+      "precision": 0.9982338656266098,
+      "recall": 0.9976465396778701,
+      "f1-score": 0.9979401162362981,
+      "support": 13597.0
+    },
+    "accuracy": 0.996625,
+    "macro avg": {
+      "precision": 0.9936039692013545,
+      "recall": 0.9956906600829981,
+      "f1-score": 0.9946412482122932,
+      "support": 24000.0
+    },
+    "weighted avg": {
+      "precision": 0.9966352752536025,
+      "recall": 0.996625,
+      "f1-score": 0.9966281730929992,
+      "support": 24000.0
+    }
+  },
+  "winner_confusion_matrix": [
+    [
+      8005,
+      14,
+      20
+    ],
+    [
+      11,
+      2349,
+      4
+    ],
+    [
+      11,
+      21,
+      13565
+    ]
+  ]
+}

@@ -1,0 +1,6 @@
+chromadb
+groq
+python-dotenv
+fastembed
+fastapi
+uvicorn

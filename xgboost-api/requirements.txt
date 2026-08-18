@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+xgboost
+pandas
+numpy
+pydantic
+joblib
+scikit-learn
+lightgbm
+psycopg2-binary
+sqlalchemy
+apscheduler
+python-dotenv

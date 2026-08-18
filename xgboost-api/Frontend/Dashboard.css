@@ -1,0 +1,41 @@
+/* ═══════════════════════════════════════════════════
+   DASHBOARD — styles spécifiques à la page
+   (tout le reste vit dans common.css)
+   ═══════════════════════════════════════════════════ */
+
+/* ── RANGÉE DE GRAPHIQUES ── */
+.charts-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-bottom:1.5rem;
+}
+
+.legend{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  font-size:11px;
+  color:var(--muted);
+  margin-bottom:10px;
+}
+
+.legend span{
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+
+.ldot{
+  width:8px;
+  height:8px;
+  border-radius:2px;
+  flex-shrink:0;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .charts-row{
+    grid-template-columns:1fr;
+  }
+}

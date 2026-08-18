@@ -1,0 +1,132 @@
+/* ═══════════════════════════════════════════════════
+   RECOMMANDATIONS ML — styles spécifiques à la page
+   (tout le reste vit dans common.css)
+   ═══════════════════════════════════════════════════ */
+
+/* 3 métriques seulement : grille adaptée sur grand écran,
+   les breakpoints 2 → 1 colonnes restent gérés par common.css */
+@media(min-width:1025px){
+  .metrics{
+    grid-template-columns:repeat(3,1fr);
+  }
+}
+
+/* ── RANGÉE DE FILTRES ── */
+.filter-row{
+  display:flex;
+  gap:8px;
+  margin-bottom:1.25rem;
+  flex-wrap:wrap;
+}
+
+.filter-row .filter-btn{
+  padding:7px 14px;
+  font-size:12px;
+  background:var(--surface);
+  border:1px solid var(--border);
+}
+
+.filter-row .filter-btn:hover{
+  background:var(--accent-bg);
+  border-color:var(--accent);
+}
+
+.filter-row .filter-btn.active{
+  background:var(--accent-strong);
+  border-color:var(--accent-strong);
+  color:#fff;
+}
+
+/* ── GRILLE DE CARTES ── */
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:12px;
+  margin-bottom:1.5rem;
+}
+
+.pred-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.25rem;
+  box-shadow:var(--shadow-sm);
+  transition:box-shadow 0.2s,transform 0.2s;
+}
+
+.pred-card:hover{
+  box-shadow:var(--shadow-md);
+  transform:translateY(-2px);
+}
+
+.sk-card:hover{
+  box-shadow:var(--shadow-sm);
+  transform:none;
+}
+
+.pred-card-header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:12px;
+}
+
+.pred-product-name{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:14px;
+  font-weight:600;
+  flex:1;
+  min-width:0;
+}
+
+/* ── BARRE DE CONFIANCE (variante carte) ── */
+.pred-conf{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:10px;
+}
+
+.pred-conf .conf-bar{
+  flex:1;
+  width:auto;
+  margin-top:0;
+}
+
+.conf-label{
+  font-size:12px;
+  color:var(--muted);
+  white-space:nowrap;
+}
+
+.conf-value{
+  font-size:12px;
+  font-family:var(--mono);
+  color:var(--muted);
+  white-space:nowrap;
+}
+
+.pred-rec{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.5;
+  padding-top:10px;
+  border-top:1px solid var(--border);
+}
+
+.pred-date{
+  font-size:11px;
+  color:var(--muted);
+  font-family:var(--mono);
+  margin-top:8px;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .cards-grid{
+    grid-template-columns:1fr;
+  }
+}

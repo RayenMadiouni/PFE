@@ -1,0 +1,154 @@
+
+========================================================================
+1. Recherche simple par produit
+========================================================================
+
+>>> Je cherche un t-shirt blanc en coton
+[3.3s | modèle : qwen/qwen3.6-27b]
+J'ai trouvé plusieurs t-shirts en coton pour vous. Voici les options disponibles :
+
+1.  **T-shirt col rond à rayures (Nordis)** : Un t-shirt en 100% coton, coupe cintrée, idéal pour l'été. Disponible en taille M et couleur blanche.
+2.  **T-shirt col rond manches courtes (Orino)** : Composé de 80% coton et 20% polyester, coupe slim, idéal pour l'hiver. Disponible en taille L et couleur verte.
+3.  **T-shirt col rond manches longues (Lumea)** : Un mélange de 90% coton et 10% cachemire, coupe cintrée, parfait pour la mi-saison. Disponible en taille XS et couleur noire.
+4.  **T-shirt col rond à rayures (Trendix)** : Composé de 80% coton et 20% polyester, coupe slim, idéal pour la mi-saison. Disponible en tailles L et S, et en couleurs beige et rose.
+
+Le premier modèle (Nordis) correspond exactement à votre recherche d'un t-shirt blanc en coton. Souhaitez-vous plus de détails sur l'un de ces articles ?
+
+>>> Avez-vous des smartphones Samsung ?
+[45.2s | modèle : qwen/qwen3.6-27b]
+Je n'ai pas trouvé de smartphones de la marque Samsung dans notre catalogue actuel.
+
+Cependant, nous proposons plusieurs autres modèles de smartphones Android :
+
+1.  **Smartphone Kryon X 2 (Kryon)** : Un smartphone Android, actuellement en promotion.
+2.  **Smartphone Quantia X Lite (Quantia)** : Un smartphone Android très bien noté.
+3.  **Smartphone Quantia X 2 (Quantia)** : Un autre modèle de la marque Quantia.
+4.  **Smartphone SoundWave X Max (SoundWave)** : Un smartphone Android avec une excellente note.
+5.  **Smartphone Vantix X Lite (Vantix)** : Un smartphone Android bien noté.
+
+Souhaitez-vous plus de détails sur l'un de ces modèles ?
+
+>>> Je veux du miel bio
+[45.0s | modèle : llama-3.3-70b-versatile]
+Voici les options de miel bio disponibles dans notre catalogue :
+
+1.  **Miel de thym biologique 500g (GourmetPlus)** : Miel de thym biologique certifié bio, origine Tunisie (500g; Tunisie). Disponible en stock, note 4.2/5.
+2.  **Miel de thym biologique 500g (FreshLine)** : Miel de thym biologique certifié bio, origine Tunisie (500g; Tunisie). Disponible en stock, note 4.1/5.
+3.  **Miel de thym biologique 1kg (NatureBio)** : Miel de thym biologique certifié bio, origine Tunisie (1kg; Tunisie). Disponible en stock, note 4.5/5.
+4.  **Miel de thym biologique 250g (GourmetPlus)** : Miel de thym biologique de qualité, origine Tunisie (250g; Tunisie). Disponible en stock, note 4.2/5.
+5.  **Miel de thym biologique 500g (PurNaturel)** : Miel de thym biologique de qualité, origine Tunisie (500g; Tunisie). Disponible en stock, note 4.3/5.
+
+Souhaitez-vous plus de détails sur l'un de ces produits ?
+
+>>> Montrez-moi vos chaussures de sport
+[22.6s | modèle : llama-3.3-70b-versatile]
+Je suis désolé, mais je n'ai pas d'informations sur les chaussures de sport dans notre conversation actuelle. Pouvez-vous me donner plus de détails sur le type de chaussures de sport que vous recherchez ? Par exemple, êtes-vous intéressé par des chaussures pour un sport spécifique comme le football ou le basket ?
+
+========================================================================
+2. Filtres et criteres precis
+========================================================================
+
+>>> Un ordinateur portable avec au moins 16 Go de RAM, moins de 1500 dinars
+[27.8s | modèle : llama-3.3-70b-versatile]
+Nous avons trouvé plusieurs ordinateurs portables répondant à vos critères. Voici les résultats :
+- Ordinateur portable Novatek Book Plus (Novatek) : Ordinateur portable Novatek, portable laptop. 1351.09 TND, en stock, note 4.5/5.
+- Ordinateur portable Novatek Book (Novatek) : Ordinateur portable Novatek, portable laptop. 1047.67 TND, en stock, note 4.2/5.
+- Ordinateur portable Novatek Book Plus (Novatek) : Ordinateur portable Novatek, portable laptop. 996.22 TND, en stock, note 4.8/5.
+- Ordinateur portable TechNova Book Plus (TechNova) : Ordinateur portable TechNova, portable laptop. 1382.45 TND, en stock, note 4.1/5.
+- Ordinateur portable TechNova Book (TechNova) : Ordinateur portable TechNova, portable laptop. 1098.98 TND, en stock, note 3.4/5.
+
+Voulez-vous plus d'informations sur l'un de ces produits ?
+
+>>> Des pâtes sans gluten
+[72.6s | modèle : llama-3.3-70b-versatile]
+Nous avons trouvé plusieurs produits sans gluten. Voici les résultats :
+- Farine de blé complète 1kg (FreshLine) : Farine de blé complète de qualité, origine Italie (1kg; Italie). 
+- Farine de blé complète 2kg (SaveurTerra) : Farine de blé complète de qualité, origine Italie (2kg; Italie). 
+- Farine de blé complète 1kg (OrigineTN) : Farine de blé complète certifié bio, origine Italie (1kg; Italie). 
+- Riz basmati 5kg (GourmetPlus) : Riz basmati de qualité, origine Italie (5kg; Italie). 
+- Sauce tomate bio 350g (TerraGusto) : Sauce tomate bio certifié bio, origine Italie (350g; Italie). 
+
+Voulez-vous plus d'informations sur l'un de ces produits ?
+
+>>> Une robe en taille M, sous 100 dinars
+[56.2s | modèle : llama-3.3-70b-versatile]
+Je suis désolé, mais je n'ai pas accès à des informations sur les robes en ce moment. Pouvez-vous me donner plus de détails sur le type de robe que vous cherchez ? Est-ce que vous avez une préférence pour une couleur ou un style en particulier ?
+
+>>> Un téléviseur de plus de 50 pouces disponible en stock
+[34.2s | modèle : llama-3.3-70b-versatile]
+Nous avons trouvé plusieurs téléviseurs de plus de 50 pouces disponibles en stock. Voici les résultats :
+- Télévision Vantix Smart 2 (Vantix) : Télévision Vantix, tv smart. 
+- Télévision Pulsar Smart (Pulsar) : Télévision Pulsar, tv smart. 
+- Télévision Pulsar Smart S (Pulsar) : Télévision Pulsar, tv smart. 
+- Télévision Pulsar Smart S (Pulsar) : Télévision Pulsar, tv smart. 
+- Télévision Pulsar Smart S (Pulsar) : Télévision Pulsar, tv smart. 
+
+Voulez-vous plus d'informations sur l'un de ces produits ?
+
+========================================================================
+3. Comparaison de produits
+========================================================================
+
+>>> Quelle est la différence entre le Smartphone Orbex X et le Smartphone Quantia X Lite ?
+[32.6s | modèle : llama-3.3-70b-versatile]
+Le Smartphone Orbex X et le Smartphone Quantia X Lite sont deux téléphones Android avec des caractéristiques techniques différentes. Le Smartphone Orbex X a un écran AMOLED de 6.1" avec une fréquence de rafraîchissement de 120Hz, un processeur Dimensity 8200, 12 Go de RAM, 256 Go de stockage, une batterie de 4500 mAh, une caméra principale de 50 Mpx et une résistance à l'eau IP68. Il est disponible en bleu marine, blanc et gris sidéral.
+
+Le Smartphone Quantia X Lite a un écran OLED de 6.7" avec une fréquence de rafraîchissement de 120Hz, un processeur Snapdragon 7 Gen 3, 12 Go de RAM, 512 Go de stockage, une batterie de 5500 mAh, une caméra principale de 108 Mpx et une résistance à l'eau IP68. Il est disponible en gris sidéral.
+
+Les deux téléphones ont des dimensions et des poids différents, ainsi que des certifications et des accessoires inclus différents. Ils ont également des prix et des disponibilités différents. Il est important de noter que les prix et les disponibilités peuvent varier en fonction de la région et du fournisseur.
+
+>>> Compare-moi deux marques de café
+[56.2s | modèle : llama-3.3-70b-versatile]
+Le Café moulu arabica 250g (GourmetPlus) est un café moulu arabica de qualité, origine Espagne, avec un poids net de 250g, conditionné sous vide, et une DLC au 31 janvier 2028. Il contient 100% de café arabica, avec des valeurs nutritionnelles de 5 kcal, 0.5g de glucides, 0.2g de sucres, et 0.3g de protéines pour 100g. Il est torréfié de manière artisanale et est originaire d'Éthiopie. Il est actuellement en stock et a une note de 4.9/5 sur 55 avis. La livraison est possible dans un délai de 1-2 jours, pour un coût de 3.56 TND, ou gratuite pour les commandes supérieures à 60 TND. Le paiement peut être effectué par carte bancaire, et le produit n'est pas retournable, sauf en cas de défaut avéré.
+
+Le Café moulu arabica 500g (OrigineTN) est un café moulu arabica de qualité, origine Espagne, avec un poids net de 500g, conditionné sous vide, et une DLC au 16 septembre 2027. Il contient 100% de café arabica, avec des valeurs nutritionnelles de 1 kcal, 0.5g de glucides, 0.2g de sucres, et 0.3g de protéines pour 100g. Il est actuellement en stock et a une note de 4.0/5 sur 303 avis. La livraison est possible dans un délai de 1-3 jours, pour un coût de 4.86 TND, ou gratuite pour les commandes supérieures à 80 TND. Le paiement peut être effectué par carte bancaire, et le produit n'est pas retournable, sauf en cas de défaut avéré.
+
+>>> Quel est le meilleur rapport qualité-prix entre ces deux téléphones ?
+[39.4s | modèle : llama-3.3-70b-versatile]
+Le Smartphone Quantia X Lite offre le meilleur rapport qualité-prix, avec un prix actuel de 639.36 TND et une note de 4.8/5 sur 46 avis. Il dispose d'un écran OLED de 6.7" avec une fréquence de rafraîchissement de 120Hz, un processeur Snapdragon 7 Gen 3, 12 Go de RAM, 512 Go de stockage, une batterie de 5500 mAh, une caméra principale de 108 Mpx et une résistance à l'eau IP68. Il est disponible en gris sidéral et est en stock. La livraison est possible dans un délai de 2-4 jours, pour un coût de 12.98 TND, ou gratuite pour les commandes supérieures à 150 TND. Le paiement peut être effectué par carte bancaire, et le produit peut être retourné sous 30 jours si non ouvert ou testé sans défaut.
+
+========================================================================
+4. Recommandations et suggestions
+========================================================================
+
+>>> Que me conseilles-tu pour un cadeau d'anniversaire pour mon père, il aime la technologie
+[42.6s | modèle : llama-3.3-70b-versatile]
+Je suis désolé, mais il semble que nous n'ayons pas trouvé de produits correspondant à vos critères. Pouvez-vous me donner plus de détails sur les goûts et les préférences de votre père ? Ou peut-être envisager un autre univers de produits ? Je serais ravi de vous aider à trouver un cadeau adapté.
+
+>>> J'ai un budget de 200 dinars, que puis-je offrir à ma sœur ?
+[42.6s | modèle : qwen/qwen3.6-27b]
+Je ne peux pas accéder aux outils de recherche de produits pour ce tour de conversation.
+
+Pour vous aider au mieux, pourriez-vous me préciser quel type de cadeau votre sœur apprécie (par exemple : mode, beauté, maison, livres) ? Cela me permettra de vous orienter vers les bonnes catégories une fois que je pourrai consulter le catalogue.
+
+>>> Recommande-moi des produits similaires à celui-ci
+[65.8s | modèle : aucun (échec des modèles)]
+Je rencontre un problème technique momentané (service saturé). Merci de réessayer dans quelques minutes.
+
+========================================================================
+5. Questions combinees / multi-categories
+========================================================================
+
+>>> Je veux un pull chaud et des biscuits pour un panier cadeau d'hiver
+[65.7s | modèle : qwen/qwen3.6-27b]
+Bonjour ! C'est une excellente idée de cadeau pour l'hiver.
+
+Cependant, je ne peux pas accéder à notre catalogue en ce moment pour vous proposer des pulls ou des biscuits spécifiques.
+
+Pourriez-vous me préciser si vous avez des préférences particulières (par exemple, une marque de biscuits ou un type de tissu pour le pull) ? Je pourrai ainsi mieux vous orienter dès que je retrouverai l'accès aux produits.
+
+>>> Cherche-moi une tenue complète plus un accessoire électronique pour un cadeau
+[42.5s | modèle : aucun (échec des modèles)]
+Je rencontre un problème technique momentané (service saturé). Merci de réessayer dans quelques minutes.
+
+>>> Quels produits alimentaires et vêtements avez-vous en promotion cette semaine ?
+[62.8s | modèle : aucun (échec des modèles)]
+Je rencontre un problème technique momentané (service saturé). Merci de réessayer dans quelques minutes.
+
+========================================================================
+6. Stock, prix, disponibilite
+========================================================================
+
+>>> Ce produit est-il disponible en stock ?
+[42.2s | modèle : aucun (échec des modèles)]
+Je rencontre un problème technique momentané (service saturé). Merci de réessayer dans quelques minutes.

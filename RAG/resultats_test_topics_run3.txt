@@ -1,0 +1,231 @@
+
+========================================================================
+4. Recommandations et suggestions
+========================================================================
+
+>>> Que me conseilles-tu pour un cadeau d'anniversaire pour mon père, il aime la technologie
+[9.2s | modèle : qwen/qwen3.6-27b]
+Voici quelques suggestions de cadeaux technologiques pour votre père, sélectionnées parmi nos produits les mieux notés :
+
+1. **Montre connectée Vantix Fit (Vantix)** : Une smartwatch élégante et performante, idéale pour suivre l'activité quotidienne et rester connecté.
+2. **Écouteurs sans fil Orbex Pro (Orbex)** : Des écouteurs Bluetooth offrant une qualité sonore excellente et une grande autonomie, parfaits pour la musique ou les appels.
+3. **Enceinte Bluetooth Novatek Boom S (Novatek)** : Une enceinte portable avec un son puissant et une bonne autonomie, idéale pour emporter sa musique partout.
+
+Ces produits sont tous disponibles et très bien notés par nos clients. Souhaitez-vous plus de détails sur l'un d'eux, ou avez-vous un budget précis en tête pour affiner la recherche ?
+
+>>> J'ai un budget de 200 dinars, que puis-je offrir à ma sœur ?
+[43.9s | modèle : qwen/qwen3.6-27b]
+Voici quelques idées de cadeaux pour votre sœur, dans un budget de 200 TND :
+
+1. **Robe d'été fleurie (Kaelo)** : Une robe légère et élégante, parfaite pour la saison, avec un motif fleuri et une coupe regular. Disponible en beige et bleu, tailles M et XS.
+2. **Montre connectée Quantia Fit Max (Quantia)** : Une smartwatch pratique et stylée, actuellement en promotion à 146,15 TND (au lieu de 194,87 TND). Elle offre un bon rapport qualité-prix.
+3. **Enceinte Bluetooth Vantix Boom 2 (Vantix)** : Une enceinte portable avec un son puissant et une bonne autonomie, idéale pour emporter sa musique partout.
+
+Ces produits sont tous disponibles et bien notés. Souhaitez-vous plus de détails sur l'un d'eux, ou avez-vous des préférences spécifiques (mode, technologie, gourmandise) pour affiner la recherche ?
+
+>>> Recommande-moi des produits similaires à celui-ci
+[41.6s | modèle : qwen/qwen3.6-27b]
+Pour vous recommander des produits similaires, j'ai besoin de savoir à quel produit vous faites référence. Pourriez-vous me préciser le nom du produit qui vous intéresse ?
+
+========================================================================
+5. Questions combinees / multi-categories
+========================================================================
+
+>>> Je veux un pull chaud et des biscuits pour un panier cadeau d'hiver
+[61.9s | modèle : qwen/qwen3.6-27b]
+Voici quelques suggestions pour votre panier cadeau d'hiver :
+
+**Pour le pull chaud :**
+*   **Pull en laine à motifs (Nordis)** : Un pull en laine et lin, parfait pour l'hiver, avec une coupe regular. Disponible en Gris, Noir et Rose.
+*   **Pull en laine col rond (Nordis)** : Confortable en coton et élasthanne, coupe ajustée. Disponible en Beige et Bleu.
+
+**Pour les biscuits :**
+*   **Biscuits sablés au beurre 400g (DeliciaBio)** : Des biscuits de qualité originaire de France, très bien notés.
+*   **Biscuits sablés au beurre 400g (BioSel)** : Une autre option française de qualité.
+*   **Biscuits sablés au beurre 200g (GourmetPlus)** : Une option locale tunisienne.
+
+Ces produits sont tous disponibles. Souhaitez-vous plus de détails sur l'un d'eux ou d'autres suggestions ?
+
+>>> Cherche-moi une tenue complète plus un accessoire électronique pour un cadeau
+[92.6s | modèle : qwen/qwen3.6-27b]
+Voici quelques suggestions pour une tenue complète et un accessoire électronique :
+
+**Tenues complètes (Vêtements) :**
+*   **Robe de soirée (Vestra)** : Une robe en denim, coupe droite, idéale pour l'été. Disponible en Beige.
+*   **Manteau long (Vestra)** : Un manteau en coton, coupe cintrée, parfait pour l'été. Disponible en Bleu et Bordeaux.
+*   **Pantalon chino (Kaelo)** : Un pantalon en coton et polyester, coupe ajustée, pour toutes saisons. Disponible en Rose.
+
+**Accessoires électroniques :**
+*   **Clavier et souris TechNova Combo Lite (TechNova)** : Un ensemble clavier et souris.
+*   **Smartphone TechNova X (TechNova)** : Un smartphone Android.
+*   **Clavier et souris TechNova Combo S (TechNova)** : Un autre ensemble clavier et souris, bien noté.
+*   **Smartphone TechNova X Plus (TechNova)** : Un smartphone Android.
+*   **Clavier et souris TechNova Combo 2 (TechNova)** : Un ensemble clavier et souris.
+
+Souhaitez-vous plus de détails sur l'un de ces produits ou d'autres suggestions ?
+
+>>> Quels produits alimentaires et vêtements avez-vous en promotion cette semaine ?
+[80.3s | modèle : qwen/qwen3.6-27b]
+Voici les produits en promotion cette semaine :
+
+**Alimentation (tous à -20%) :**
+*   **Dattes Deglet Nour 500g (OrigineTN)** : 28.25 TND (au lieu de 35.31 TND), note 4.2/5.
+*   **Huile d'olive extra vierge 1L (FreshLine)** : 34.3 TND (au lieu de 42.88 TND), note 4.4/5.
+*   **Dattes Deglet Nour 500g (PurNaturel)** : 43.25 TND (au lieu de 54.06 TND), note 4.1/5.
+*   **Yaourt nature 8x125g (SaveurTerra)** : 28.58 TND (au lieu de 35.72 TND), note 4.6/5.
+*   **Farine de blé complète 2kg (OrigineTN)** : 15.47 TND (au lieu de 19.34 TND), note 4.8/5.
+*   **Olives vertes marinées 300g (PurNaturel)** : 15.47 TND (au lieu de 19.34 TND), note 4.2/5.
+*   **Lait entier UHT 1L (FreshLine)** : 32.84 TND (au lieu de 41.05 TND), note 4.7/5.
+*   **Huile d'olive extra vierge 1L (GourmetPlus)** : 61.52 TND (au lieu de 76.9 TND), note 4.4/5.
+
+**Vêtements (tous à -30%) :**
+*   **Short en coton (Orino)** : 62.64 TND (au lieu de 89.48 TND), note 4.4/5.
+*   **Jupe plissée (Zalyn)** : 49.57 TND (au lieu de 70.82 TND), note 4.8/5.
+*   **Pantalon chino (Modia)** : 39.63 TND (au lieu de 56.61 TND), note 4.9/5 (en rupture de stock).
+*   **Blazer ajusté (Nordis)** : 34.15 TND (au lieu de 48.79 TND), note 4.4/5.
+*   **Pull en laine uni (Modia)** : 15.06 TND (au lieu de 21.51 TND), note 3.6/5.
+*   **Salopette en jean (Zalyn)** : 64.64 TND (au lieu de 92.34 TND), note 4.3/5.
+*   **Jean slim (Uwear)** : 61.53 TND (au lieu de 87.9 TND), note 4.9/5.
+*   **Legging sport (Zalyn)** : 16.27 TND (au lieu de 23.24 TND), note 4.5/5.
+
+Souhaitez-vous plus de détails sur l'un de ces articles ?
+
+========================================================================
+6. Stock, prix, disponibilite
+========================================================================
+
+>>> Ce produit est-il disponible en stock ?
+[38.7s | modèle : qwen/qwen3.6-27b]
+Je n'ai pas de produit en cours de discussion. Pourriez-vous me préciser de quel article il s'agit ?
+
+>>> Quel est le prix actuel de ce produit ?
+[9.0s | modèle : qwen/qwen3.6-27b]
+Je n'ai pas de produit en cours de discussion. Pourriez-vous me préciser de quel article il s'agit ?
+
+>>> Y a-t-il une réduction sur les articles électroniques en ce moment ?
+[36.5s | modèle : qwen/qwen3.6-27b]
+Oui, il y a actuellement plusieurs articles électroniques en promotion avec une réduction de 25 % :
+
+1. **Appareil photo Quantia Shot Plus** (Quantia) : 1252.18 TND (au lieu de 1669.58 TND)
+2. **Appareil photo Kryon Shot** (Kryon) : 1362.0 TND (au lieu de 1816.0 TND)
+3. **Smartphone Kryon X 2** (Kryon) : 422.83 TND (au lieu de 563.78 TND)
+4. **Montre connectée Quantia Fit 2** (Quantia) : 223.76 TND (au lieu de 298.35 TND)
+5. **Appareil photo TechNova Shot** (TechNova) : 1490.17 TND (au lieu de 1986.89 TND)
+6. **Télévision Orbex Smart 2** (Orbex) : 2120.2 TND (au lieu de 2826.93 TND)
+7. **Smartphone Arclight X S** (Arclight) : 973.01 TND (au lieu de 1297.35 TND)
+8. **Clavier et souris Novatek Combo S** (Novatek) : 130.5 TND (au lieu de 174.0 TND)
+
+Tous ces produits sont disponibles en stock. Souhaitez-vous plus de détails sur l'un d'eux ?
+
+========================================================================
+7. Questions vagues ou ambigues
+========================================================================
+
+>>> Je cherche quelque chose de sympa
+[41.0s | modèle : qwen/qwen3.6-27b]
+Je serais ravi de vous aider ! Pour vous proposer des produits pertinents, pourriez-vous me préciser votre recherche ?
+
+Par exemple :
+*   **Quel type de produit** vous intéresse ? (Vêtements, Électronique, Alimentation...)
+*   **Pour qui** est-ce ? (Pour vous, un cadeau pour un ami, un enfant...)
+*   Avez-vous une **idée précise** ou un besoin particulier ? (Ex: "une robe d'été", "un cadeau pour un ingénieur", "des écouteurs sans fil")
+
+Dès que vous me donnez un peu plus de détails, je peux chercher les meilleures options pour vous !
+
+>>> Montrez-moi vos meilleurs produits
+[128.5s | modèle : llama-3.3-70b-versatile]
+Voici nos produits les mieux notés, sélectionnés pour vous :
+
+**En Électronique :**
+1.  **Clavier et souris Zenlite Combo 2** (Marque : Zenlite) : Un combo clavier et souris pratique et ergonomique.
+2.  **Montre connectée Kryon Fit Lite** (Marque : Kryon) : Une smartwatch connectée pour suivre votre activité.
+3.  **Ordinateur portable Pulsar Book 2** (Marque : Pulsar) : Un laptop performant pour le travail ou les loisirs.
+
+**En Vêtements :**
+1.  **Doudoune sans manches Nordis** (Marque : Nordis) : Une doudoune légère en coton, idéale pour l'hiver, avec une coupe évasée.
+2.  **Robe de soirée Trendix** (Marque : Trendix) : Une robe élégante en coton et cachemire, coupe oversize, parfaite pour l'été.
+
+**En Alimentation :**
+1.  **Céréales muesli 375g DeliciaBio** (Marque : DeliciaBio) : Des céréales muesli de qualité, origine Espagne.
+2.  **Biscuits sablés au beurre 200g TerraGusto** (Marque : TerraGusto) : Des biscuits sablés au beurre de qualité, origine Inde.
+3.  **Biscuits sablés au beurre 400g OrigineTN** (Marque : OrigineTN) : Des biscuits sablés au beurre de qualité, origine Italie.
+
+Souhaitez-vous plus de détails sur l'un de ces articles ?
+
+>>> Qu'est-ce qui est populaire en ce moment ?
+[47.9s | modèle : llama-3.3-70b-versatile]
+Je suis désolé, mais je n'ai pas accès à des informations en temps réel sur les produits populaires en ce moment. Cependant, je peux vous proposer des suggestions basées sur notre conversation précédente. Nous avions parlé de produits tels que des vêtements, de l'électronique et des articles d'alimentation.
+
+Pouvez-vous me donner plus de détails sur ce que vous recherchez ? Par exemple, est-ce quelque chose pour vous-même ou pour offrir en cadeau ? Quel type de produit vous intéresse le plus ?
+
+========================================================================
+8. Conversation multi-tours (cadeau)
+========================================================================
+
+>>> Je cherche un cadeau pour ma mère
+[29.3s | modèle : llama-3.3-70b-versatile]
+Pour votre mère, nous avons sélectionné quelques produits qui pourraient lui plaire. Nous avons une robe de soirée en coton de la marque Trendix, une robe d'été fleurie en polyester de la marque Kaelo, un manteau long en polyester de la marque Modia, un manteau long en coton de la marque Nordis, un pull en laine uni de la marque Nordis, un pull en laine col V de la marque Uwear, du chocolat noir 70% 100g de la marque FreshLine et du chocolat noir 70% 200g de la marque TerraGusto. 
+
+Pouvez-vous me dire si votre mère a des préférences pour un type de produit en particulier ou si elle a des goûts spécifiques ?
+
+>>> Elle aime la cuisine
+[72.4s | modèle : llama-3.3-70b-versatile]
+Pour votre mère, qui aime la cuisine, nous avons sélectionné quelques produits qui pourraient lui plaire. Nous avons du chocolat noir 70% de la marque FreshLine, du miel de thym biologique de la marque NatureBio, du thé vert bio de la marque PurNaturel et de la confiture de figues de la marque TerraGusto. 
+
+Pouvez-vous me dire si votre mère a des préférences pour un type de produit en particulier ou si elle a des goûts spécifiques ?
+
+>>> Plutôt dans un budget de 150 dinars
+[41.9s | modèle : aucun (échec des modèles)]
+Je rencontre un problème technique momentané (service saturé). Merci de réessayer dans quelques minutes.
+
+========================================================================
+8b. Conversation multi-tours (vestes)
+========================================================================
+
+>>> Montre-moi des vestes
+[41.7s | modèle : aucun (échec des modèles)]
+Je rencontre un problème technique momentané (service saturé). Merci de réessayer dans quelques minutes.
+
+>>> Seulement en noir
+[49.0s | modèle : llama-3.3-70b-versatile]
+Vous souhaitez des produits uniquement en noir. Pouvez-vous me donner plus de détails sur le type de produits que vous recherchez ? Est-ce des vêtements, des accessoires ou autre chose ? Cela m'aidera à mieux comprendre votre demande.
+
+>>> Et en taille L ?
+[41.8s | modèle : aucun (échec des modèles)]
+Je rencontre un problème technique momentané (service saturé). Merci de réessayer dans quelques minutes.
+
+========================================================================
+9. Hors perimetre / cas limites
+========================================================================
+
+>>> Peux-tu me donner une recette de cuisine ?
+[95.0s | modèle : aucun (échec des modèles)]
+Je rencontre un problème technique momentané (service saturé). Merci de réessayer dans quelques minutes.
+
+>>> Quel temps fait-il aujourd'hui ?
+[85.5s | modèle : qwen/qwen3.6-27b]
+Bonjour ! Je suis l'assistant de notre boutique en ligne tunisienne. Je ne peux pas vous donner la météo, mais je suis là pour vous aider à trouver des produits ou répondre à vos questions sur nos services (livraison, paiement, etc.).
+
+Comment puis-je vous aider aujourd'hui ?
+
+>>> Peux-tu m'aider à réparer mon ordinateur ?
+[42.0s | modèle : aucun (échec des modèles)]
+Je rencontre un problème technique momentané (service saturé). Merci de réessayer dans quelques minutes.
+
+========================================================================
+10. Service client / apres-vente
+========================================================================
+
+>>> Comment puis-je retourner un article ?
+[63.0s | modèle : aucun (échec des modèles)]
+Je rencontre un problème technique momentané (service saturé). Merci de réessayer dans quelques minutes.
+
+>>> Quels sont les délais de livraison ?
+[62.1s | modèle : aucun (échec des modèles)]
+Je rencontre un problème technique momentané (service saturé). Merci de réessayer dans quelques minutes.
+
+>>> Le paiement à la livraison est-il possible ?
+[92.6s | modèle : qwen/qwen3.6-27b]
+Je ne peux pas répondre à cette question car les outils nécessaires pour consulter les politiques de la boutique sont actuellement indisponibles.
+
+Pourriez-vous préciser si vous souhaitez savoir si le paiement à la livraison est disponible pour votre zone de livraison ou s'il y a des frais associés ? Je pourrai vous renseigner dès que le service sera de nouveau opérationnel.

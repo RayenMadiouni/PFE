@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mini ERP — Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <link rel="stylesheet" href="common.css"/>
+  <link rel="stylesheet" href="Dashboard.css"/>
+</head>
+<body>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon" aria-hidden="true">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    </div>
+    <div>
+      <div class="logo-text">Mini ERP</div>
+      <div class="logo-sub">v1.0 — ML Intégré</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav" aria-label="Navigation principale">
+    <div class="nav-section">Principal</div>
+    <a class="nav-item active" href="Dashboard.html" aria-current="page">
+      <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      Dashboard
+    </a>
+    <a class="nav-item" href="products.html">
+      <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+      Produits
+    </a>
+    <a class="nav-item" href="clients.html">
+      <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Clients
+    </a>
+    <div class="nav-section">Intelligence</div>
+    <a class="nav-item" href="predictions.html">
+      <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="15" x2="23" y2="15"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="15" x2="4" y2="15"/></svg>
+      Recommandations ML
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="api-status">
+      <span class="status-dot"></span>
+      <span>API ML connectée</span>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <button class="menu-btn" onclick="toggleSidebar()" aria-label="Ouvrir le menu">
+        <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <span class="header-title">Dashboard</span>
+    </div>
+    <div class="header-right">
+      <button class="btn-refresh" id="btn-refresh" onclick="refreshAll()">
+        <svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+          <polyline points="23 4 23 10 17 10"/>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+        </svg>
+        <span class="btn-label">Actualiser</span>
+      </button>
+      <div class="avatar" aria-hidden="true">A</div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <!-- METRICS -->
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-top">
+          <div>
+            <div class="metric-label">Total Produits</div>
+            <div class="metric-value" id="m-products">—</div>
+          </div>
+          <div class="metric-icon" style="background:var(--accent-bg);color:var(--accent-ink)" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </div>
+        </div>
+        <div class="metric-sub">dans la base de données</div>
+      </div>
+      <div class="metric">
+        <div class="metric-top">
+          <div>
+            <div class="metric-label">Forte Croissance</div>
+            <div class="metric-value" id="m-growth" style="color:var(--growth)">—</div>
+          </div>
+          <div class="metric-icon" style="background:var(--growth-bg);color:var(--growth)" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+        </div>
+        <div class="metric-sub">HIGH_SALES_GROWTH</div>
+      </div>
+      <div class="metric">
+        <div class="metric-top">
+          <div>
+            <div class="metric-label">Réapprovisionner</div>
+            <div class="metric-value" id="m-stock" style="color:var(--stock)">—</div>
+          </div>
+          <div class="metric-icon" style="background:var(--stock-bg);color:var(--stock)" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5" rx="1"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+          </div>
+        </div>
+        <div class="metric-sub">INCREASE_STOCK</div>
+      </div>
+      <div class="metric">
+        <div class="metric-top">
+          <div>
+            <div class="metric-label">Promotion</div>
+            <div class="metric-value" id="m-promo" style="color:var(--promo)">—</div>
+          </div>
+          <div class="metric-icon" style="background:var(--promo-bg);color:var(--promo)" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.83z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          </div>
+        </div>
+        <div class="metric-sub">PUT_ON_PROMOTION</div>
+      </div>
+    </div>
+
+    <!-- CHARTS -->
+    <div class="charts-row">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Répartition des recommandations</div>
+            <div class="card-sub">Prédictions avec confiance ≥ 80%</div>
+          </div>
+        </div>
+        <div class="legend">
+          <span><span class="ldot" style="background:var(--growth)"></span>Forte croissance</span>
+          <span><span class="ldot" style="background:var(--stock)"></span>Stock</span>
+          <span><span class="ldot" style="background:var(--promo)"></span>Promotion</span>
+        </div>
+        <div style="position:relative;height:220px">
+          <canvas id="donut" aria-label="Répartition des décisions ML">Donut chart</canvas>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Scores de confiance</div>
+            <div class="card-sub">Par produit prédit</div>
+          </div>
+        </div>
+        <div style="position:relative;height:250px">
+          <canvas id="barChart" aria-label="Scores de confiance par produit">Bar chart</canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREDICTIONS TABLE -->
+    <div class="table-card">
+      <div class="table-header">
+        <div class="table-title">Recommandations ML — Confiance ≥ 80%</div>
+        <div class="filter-btns">
+          <button class="filter-btn active" onclick="filterTable('all', this)">Tous</button>
+          <button class="filter-btn" onclick="filterTable('HIGH_SALES_GROWTH', this)"><span class="dot" style="background:var(--growth)"></span>Croissance</button>
+          <button class="filter-btn" onclick="filterTable('INCREASE_STOCK', this)"><span class="dot" style="background:var(--stock)"></span>Stock</button>
+          <button class="filter-btn" onclick="filterTable('PUT_ON_PROMOTION', this)"><span class="dot" style="background:var(--promo)"></span>Promo</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Produit</th>
+              <th>Décision</th>
+              <th>Confiance</th>
+              <th>Recommandation</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="pred-tbody">
+            <tr class="sk-row"><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td></tr>
+            <tr class="sk-row"><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td></tr>
+            <tr class="sk-row"><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td></tr>
+            <tr class="sk-row"><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td><td><div class="skeleton"></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="Dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+/* ═══════════════════════════════════════════════════
+   CLIENTS — styles spécifiques à la page
+   (tout le reste vit dans common.css)
+   ═══════════════════════════════════════════════════ */
+
+/* 3 métriques seulement : grille adaptée sur grand écran,
+   les breakpoints 2 → 1 colonnes restent gérés par common.css */
+@media(min-width:1025px){
+  .metrics{
+    grid-template-columns:repeat(3,1fr);
+  }
+}
+
+/* 9 colonnes : largeur minimale plus grande pour que le
+   scroll horizontal prenne le relais sans écraser les cellules */
+.table-wrap table{
+  min-width:820px;
+}
+
+/* Avatar initiale dans le tableau */
+.avatar-cell{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent-strong));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:13px;
+  font-weight:600;
+  color:#fff;
+}
+
+/* Badges segment (mêmes teintes sémantiques que le reste de l'app) */
+.seg-badge{
+  padding:3px 10px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:500;
+  white-space:nowrap;
+}
+
+.seg-b2c{
+  background:var(--growth-bg);
+  color:var(--growth-ink);
+}
+
+.seg-b2b{
+  background:var(--stock-bg);
+  color:var(--stock-ink);
+}
+
+.type-badge{
+  padding:3px 10px;
+  border-radius:999px;
+  font-size:11px;
+  background:var(--surface2);
+  color:var(--muted);
+  white-space:nowrap;
+}

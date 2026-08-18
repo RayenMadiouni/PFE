@@ -1,0 +1,182 @@
+======================================================================
+TEST DE COUVERTURE DES TYPES DE QUESTIONS
+======================================================================
+
+
+######################################################################
+# Conversation complète sur un seul produit alimentaire
+######################################################################
+
+>>> Je cherche du miel biologique
+Voici les options de miel biologique disponibles :
+
+- Miel de thym biologique 500g (GourmetPlus) : 60,73 TND, en stock, note 4,2/5. Atouts : certifié bio, origine Tunisie, réduction de 15% (au lieu de 71,45 TND).
+- Miel de thym biologique 500g (FreshLine) : 61,97 TND, en stock, note 4,1/5. Atouts : certifié bio, origine Tunisie.
+- Miel de thym biologique 1kg (NatureBio) : 44,78 TND, en stock, note 4,5/5. Atouts : certifié bio, origine Tunisie, qualité élevée.
+- Miel de thym biologique 250g (GourmetPlus) : 50,96 TND, en stock, note 4,2/5. Atouts : qualité, origine Tunisie.
+- Miel de thym biologique 500g (PurNaturel) : 23,41 TND, en stock, note 4,3/5. Atouts : qualité, origine Tunisie, prix attractif.
+
+Si vous souhaitez en savoir plus sur l'un de ces produits, n'hésitez pas à me le demander !
+    [debug session] dernier_produit_id = ALI_009064
+    [debug intention] {'categorie': 'INFO_PRODUIT', 'categorie_secondaire': None, 'produit_reference_contextuelle': False, 'entites': {'produit_mentionne': 'miel biologique', 'categorie_produit': 'Alimentation'}}
+
+>>> Avez-vous ce produit dans un conditionnement plus grand ?
+Je n'ai pas d'information sur un conditionnement plus grand pour le Miel de thym biologique. Le conditionnement disponible est un pot en verre de 500g. Si vous souhaitez une quantité plus importante, vous pouvez acheter plusieurs pots de 500g.
+    [debug session] dernier_produit_id = ALI_009064
+    [debug intention] {'categorie': 'INFO_PRODUIT', 'categorie_secondaire': None, 'produit_reference_contextuelle': True, 'entites': {'categorie_produit': 'Alimentation'}}
+
+>>> Montrez-moi des alternatives moins chères à ce produit
+Voici les options alternatives moins chères au "Miel de thym biologique 500g (GourmetPlus)" :
+
+- Miel de thym biologique 250g (BioSel) : 47,13 TND, en stock, note 3.6/5.
+- Miel de thym biologique 250g (NatureBio) : 38,27 TND, en stock, note 4.1/5.
+- Miel de thym biologique 500g (PurNaturel) : 23,41 TND, en stock, note 4.3/5.
+- Miel de thym biologique 1kg (NatureBio) : 44,78 TND, en stock, note 4.5/5.
+- Miel de thym biologique 500g (PurNaturel) : 24,5 TND, en stock, note 3.9/5.
+    [debug session] dernier_produit_id = ALI_009143
+    [debug intention] {'categorie': 'RECHERCHE_PRODUIT', 'categorie_secondaire': None, 'produit_reference_contextuelle': True, 'entites': {'categorie_produit': 'Alimentation'}}
+
+>>> Quels sont les ingrédients de ce produit ?
+Les ingrédients de ce produit sont : Miel de thym 100%.
+    [debug session] dernier_produit_id = ALI_009143
+    [debug intention] {'categorie': 'INFO_PRODUIT', 'categorie_secondaire': None, 'produit_reference_contextuelle': True, 'entites': {'categorie_produit': 'Alimentation'}}
+
+>>> Quels sont les allergènes dans ce produit alimentaire ?
+Je n'ai pas trouvé d'information sur les allergènes dans le contexte fourni.
+    [debug session] dernier_produit_id = ALI_009143
+    [debug intention] {'categorie': 'INFO_PRODUIT', 'categorie_secondaire': None, 'produit_reference_contextuelle': True, 'entites': {'categorie_produit': 'Alimentation'}}
+
+>>> Quelle est sa date limite de consommation ?
+La date limite de consommation du Miel de thym biologique 500g de PurNaturel est indiquée comme suit : "dlc : 2027-03-15".
+    [debug session] dernier_produit_id = ALI_009143
+    [debug intention] {'categorie': 'INFO_PRODUIT', 'categorie_secondaire': None, 'produit_reference_contextuelle': True, 'entites': {'categorie_produit': 'Alimentation'}}
+
+>>> Y a-t-il des avis clients sur ce produit ?
+Oui, il y a des avis clients sur le Miel de thym biologique 500g (PurNaturel). Le taux d'avis clients est de 4,3/5 sur la base de 42 avis.
+    [debug session] dernier_produit_id = ALI_009143
+    [debug intention] {'categorie': 'INFO_PRODUIT', 'categorie_secondaire': None, 'produit_reference_contextuelle': True, 'entites': {}}
+
+>>> Ce produit est-il en stock ?
+Oui, le Miel de thym biologique 500g (PurNaturel) est en stock. Il y a 282 unités disponibles.
+    [debug session] dernier_produit_id = ALI_009143
+    [debug intention] {'categorie': 'STOCK_PRODUIT', 'categorie_secondaire': None, 'produit_reference_contextuelle': True, 'entites': {'categorie_produit': 'Alimentation', 'en_stock_uniquement': True}}
+
+>>> Quand sera-t-il de nouveau disponible ?
+Je n'ai pas d'information sur la disponibilité future du Miel de thym biologique 500g (PurNaturel). Le stock actuel est de 282 unités, mais je n'ai pas de date de fin de stock ou de réapprovisionnement.
+    [debug session] dernier_produit_id = ALI_009143
+    [debug intention] {'categorie': 'INFO_PRODUIT', 'categorie_secondaire': None, 'produit_reference_contextuelle': True, 'entites': {'categorie_produit': 'Alimentation', 'en_stock_uniquement': True}}
+
+>>> Combien de temps avant rupture de stock ?
+Je ne peux pas calculer le temps avant rupture de stock car je n'ai pas accès à la vitesse de vente du produit. Cependant, je peux vous indiquer que le stock actuel est de 282 unités et que le prix est de 23,41 TND. Si vous souhaitez connaître la disponibilité du produit, je vous recommande de vérifier régulièrement la page du produit ou de contacter notre service client.
+    [debug session] dernier_produit_id = ALI_009143
+    [debug intention] {'categorie': 'STOCK_PRODUIT', 'categorie_secondaire': None, 'produit_reference_contextuelle': True, 'entites': {'categorie_produit': 'Alimentation'}}
+
+>>> Y a-t-il une réduction sur ce produit ?
+Non, il n'y a pas de réduction mentionnée pour le Miel de thym biologique 500g (PurNaturel). Le prix actuel est de 23,41 TND.
+    [debug session] dernier_produit_id = ALI_009143
+    [debug intention] {'categorie': 'INFO_PRODUIT', 'categorie_secondaire': None, 'produit_reference_contextuelle': True, 'entites': {}}
+
+>>> Pourquoi le prix a-t-il changé ?
+Je n'ai aucune information sur un changement de prix précédent. Le prix actuel est de 23,41 TND, mais je n'ai pas de données pour savoir si ce prix a changé par rapport à un prix précédent.
+    [debug session] dernier_produit_id = ALI_009143
+    [debug intention] {'categorie': 'INFO_PRODUIT', 'categorie_secondaire': None, 'produit_reference_contextuelle': True, 'entites': {}}
+
+>>> Avez-vous des codes promo actuellement sur ce produit ?
+Désolé, mais je n'ai aucune information sur des codes promo actuels pour le Miel de thym biologique 500g (PurNaturel).
+    [debug session] dernier_produit_id = ALI_009143
+    [debug intention] {'categorie': 'INFO_PRODUIT', 'categorie_secondaire': None, 'produit_reference_contextuelle': True, 'entites': {'categorie_produit': 'Alimentation'}}
+
+>>> Quel est le prix le plus bas pour les produits de cette catégorie ?
+Voici les prix les plus bas en Alimentation, du moins cher au plus cher :
+1. Lait entier UHT 1L (NatureBio) : Lait entier UHT de qualité, origine Espagne (1L; Espagne). 3.38 TND, en stock, note 4.3/5.
+2. Chocolat noir 70% 100g (NatureBio) : Chocolat noir 70% de qualité, origine Tunisie (100g; Tunisie). 3.72 TND, en stock, note 4.0/5.
+3. Confiture de figues 370g (AgroSel) : Confiture de figues de qualité, origine France (370g; France). 4.21 TND, en stock, note 3.9/5.
+4. Semoule de blé fine 1kg (DeliciaBio) : Semoule de blé fine de qualité, origine Tunisie (1kg; Tunisie). 4.31 TND, en stock, note 4.6/5.
+5. Sardines à l'huile d'olive 125g (NatureBio) : Sardines à l'huile d'olive de qualité, origine France (125g; France). 4.46 TND, en stock, note 4.0/5.
+
+Souhaitez-vous plus de détails sur l'un de ces produits ?
+    [debug session] dernier_produit_id = ALI_009143
+    [debug intention] {'categorie': 'INFO_PRODUIT', 'categorie_secondaire': None, 'produit_reference_contextuelle': True, 'entites': {}}
+
+>>> Comment passer une commande pour ce produit ?
+Pour passer commande pour le Miel de thym biologique 500g (PurNaturel), suivez les étapes suivantes :
+
+1. Ajoutez l'article à votre panier.
+2. Cliquez sur 'Valider mon panier' pour renseigner votre adresse de livraison.
+3. Choisissez votre mode d'expédition (livraison en 1-3 jours, 3.37 TND).
+4. Sélectionnez votre moyen de paiement (carte bancaire ou paiement à la livraison).
+5. Une fois le paiement confirmé, vous recevrez immédiatement un e-mail de confirmation contenant le récapitulatif de votre commande et son numéro de suivi.
+
+Notez que vous pouvez modifier votre commande tant qu'elle n'a pas été expédiée. Si vous avez des questions ou des problèmes, n'hésitez pas à contacter notre service client.
+    [debug session] dernier_produit_id = ALI_009143
+    [debug intention] {'categorie': 'FAQ_COMMANDE', 'categorie_secondaire': None, 'produit_reference_contextuelle': False, 'entites': {'categorie_produit': 'Alimentation'}}
+
+>>> Puis-je modifier ma commande après validation ?
+Vous pouvez modifier votre commande tant qu'elle n'a pas été expédiée. Rendez-vous dans la section 'Mes commandes' de votre compte client, sélectionnez la commande concernée puis cliquez sur 'Modifier'. Vous pourrez changer l'adresse de livraison, la taille ou la couleur d'un article. Si la commande est déjà en préparation, contactez rapidement notre service client qui fera son possible pour vous aider.
+    [debug session] dernier_produit_id = ALI_009143
+    [debug intention] {'categorie': 'FAQ_COMMANDE', 'categorie_secondaire': None, 'produit_reference_contextuelle': False, 'entites': {}}
+
+>>> Quels moyens de paiement acceptez-vous pour cet article ?
+Selon la fiche produit du Miel de thym biologique 500g (PurNaturel), les moyens de paiement acceptés sont :
+
+- Carte bancaire
+- Paiement à la livraison
+
+Il n'y a pas d'informations supplémentaires sur les autres moyens de paiement acceptés pour ce produit spécifique.
+    [debug session] dernier_produit_id = ALI_009143
+    [debug intention] {'categorie': 'FAQ_PAIEMENT', 'categorie_secondaire': None, 'produit_reference_contextuelle': False, 'entites': {'categorie_produit': 'Électronique'}}
+
+>>> Puis-je payer ce produit en plusieurs fois ?
+D'après la fiche produit, le prix actuel du Miel de thym biologique 500g est de 23,41 TND. Cependant, je ne trouve pas d'information sur la possibilité de payer en plusieurs fois pour ce produit spécifique.
+
+Je vais donc me référer aux politiques officielles de la boutique. Selon ces politiques, le paiement en 3 ou 4 fois sans frais est disponible pour les commandes dont le montant est compris entre 50 et 3000 euros. Cependant, je ne vois pas le montant total de la commande pour ce produit spécifique, et je ne peux donc pas déterminer si la commande est éligible à ce paiement en plusieurs fois.
+
+Si vous souhaitez payer en plusieurs fois, je vous recommande de vérifier si le montant total de votre commande est compris entre 50 et 3000 euros. Si c'est le cas, vous devriez voir l'option de paiement en plusieurs fois à l'étape du paiement.
+    [debug session] dernier_produit_id = ALI_009143
+    [debug intention] {'categorie': 'FAQ_PAIEMENT', 'categorie_secondaire': None, 'produit_reference_contextuelle': True, 'entites': {}}
+
+>>> Quel est le délai de livraison pour ce produit ?
+Le délai de livraison pour le Miel de thym biologique 500g (PurNaturel) est de 1-3 jours.
+    [debug session] dernier_produit_id = ALI_009143
+    [debug intention] {'categorie': 'INFO_PRODUIT', 'categorie_secondaire': None, 'produit_reference_contextuelle': True, 'entites': {}}
+
+>>> Livrez-vous ce produit à l'international ?
+Non, nous ne livrons pas ce produit à l'international.
+    [debug session] dernier_produit_id = ALI_009143
+    [debug intention] {'categorie': 'INFO_PRODUIT', 'categorie_secondaire': None, 'produit_reference_contextuelle': True, 'entites': {}}
+
+>>> Combien coûte la livraison de cet article ?
+La livraison de l'article "Miel de thym biologique 500g" coûte 3,37 TND. Cependant, si vous passez la commande pour un montant supérieur ou égal à 60 TND, la livraison est gratuite.
+    [debug session] dernier_produit_id = ALI_009143
+    [debug intention] {'categorie': 'INFO_PRODUIT', 'categorie_secondaire': None, 'produit_reference_contextuelle': True, 'entites': {'categorie_produit': 'Alimentation'}}
+
+>>> Où est mon colis ?
+Je n'ai pas accès au suivi de commande depuis cette conversation. Merci de consulter la section 'Mes commandes' de ton compte, ou de contacter le support avec ton numéro de commande.
+    [debug session] dernier_produit_id = ALI_009143
+    [debug intention] {'categorie': 'SUIVI_COLIS', 'categorie_secondaire': None, 'produit_reference_contextuelle': False, 'entites': {}}
+
+>>> Comment retourner ce produit ?
+D'après la fiche produit, le produit "Miel de thym biologique 500g" n'est pas retournable, car il s'agit d'un produit alimentaire et il n'y a pas de défaut avéré. La politique de retour indique que les produits alimentaires ne sont pas retournables, sauf en cas de défaut avéré.
+
+Si vous souhaitez retourner ce produit, vous pouvez contacter notre service client pour discuter de la situation. Nous pouvons vous aider à trouver une solution.
+    [debug session] dernier_produit_id = ALI_009143
+    [debug intention] {'categorie': 'FAQ_RETOURS', 'categorie_secondaire': None, 'produit_reference_contextuelle': True, 'entites': {}}
+
+>>> Quelle est la politique de remboursement pour cet article ?
+Selon la fiche produit du Miel de thym biologique 500g (PurNaturel), le produit est non retournable, sauf défaut avéré. Cela signifie que vous ne pouvez pas demander un remboursement ou un échange pour ce produit, sauf si vous recevez un article défectueux ou non conforme à votre commande.
+
+Si vous recevez un article défectueux ou non conforme, vous pouvez contacter notre service client sous 48 heures avec des photos du produit et votre numéro de commande. Après vérification, nous vous enverrons un article de remplacement sans frais ou procéderons à un remboursement intégral, frais de livraison inclus. Le retour du produit défectueux est entièrement pris en charge par nos soins.
+
+Il est important de noter que les politiques générales de la boutique indiquent que les produits d'hygiène, y compris les miels, ne peuvent pas être retournés pour des raisons d'hygiène et de sécurité, sauf en cas de défaut constaté à la réception.
+    [debug session] dernier_produit_id = ALI_009143
+    [debug intention] {'categorie': 'FAQ_RETOURS', 'categorie_secondaire': None, 'produit_reference_contextuelle': True, 'entites': {}}
+
+>>> Ce produit ne me convient pas, que faire ?
+Désolé d'entendre que le produit ne vous convient pas. Selon la fiche produit, ce produit est non retournable sauf défaut avéré. Cependant, vous pouvez contacter notre service client pour discuter de la situation et voir si nous pouvons trouver une solution.
+    [debug session] dernier_produit_id = ALI_009143
+    [debug intention] {'categorie': 'AUTRE', 'categorie_secondaire': None, 'produit_reference_contextuelle': True, 'entites': {}}
+
+>>> Combien de temps pour être remboursé ?
+Selon la fiche produit du Miel de thym biologique 500g (PurNaturel), le produit est non retournable (produit alimentaire, sauf défaut avéré). Cependant, si vous souhaitez connaître la politique générale de remboursement, je peux vous indiquer que selon les politiques officielles de la boutique, le remboursement est effectué sous 5 à 10 jours ouvrés après réception et vérification de votre retour dans leur entrepôt.
+    [debug session] dernier_produit_id = ALI_009143
+    [debug intention] {'categorie': 'FAQ_RETOURS', 'categorie_secondaire': None, 'produit_reference_contextuelle': True, 'entites': {'categorie_produit': 'Alimentation'}}
