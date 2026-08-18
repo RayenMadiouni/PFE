@@ -11,6 +11,7 @@ import { useAdminPalette } from '../adminTheme';
 import { productEmoji } from '../utils/productEmoji';
 import { api } from '../api/client';
 import AddProductModal from '../components/AddProductModal';
+import ProductDetailModal from '../components/ProductDetailModal';
 import ProductImage from '../components/ProductImage';
 import { IconPlus, IconTrash } from '../components/icons';
 import { EmptyState, OfflineBanner, SearchBar } from '../components/ui';
@@ -26,12 +27,13 @@ export default function ProductsScreen({ toast }) {
   const [loading, setLoading] = useState(false);
   const [offline, setOffline] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
+  const [selected, setSelected] = useState(null);
 
   const load = useCallback(async (notify) => {
     setLoading(true);
     try {
       const data = await api.getProducts();
-      setProducts(data || []);
+      setProducts([...(data || [])].reverse());
       setOffline(false);
       if (notify) toast.show('Produits actualisés');
     } catch (e) {
@@ -93,7 +95,11 @@ export default function ProductsScreen({ toast }) {
     const lowStock = (p.stockQty ?? 99) < 15;
 
     return (
-      <View style={[styles.rowItem, { backgroundColor: P.card, borderColor: P.cardLine }]}>
+      <TouchableOpacity
+        style={[styles.rowItem, { backgroundColor: P.card, borderColor: P.cardLine }]}
+        onPress={() => setSelected(p)}
+        activeOpacity={0.7}
+      >
         <View style={[styles.tile, styles.tileTxt, { backgroundColor: P.field, borderColor: P.cardLine }]}>
           <Text style={styles.tileEmoji}>{productEmoji(p.name, p.categoryEnc)}</Text>
           <ProductImage uri={p.imageUrl} rounded={12} />
@@ -135,7 +141,7 @@ export default function ProductsScreen({ toast }) {
         <TouchableOpacity onPress={() => deleteProduct(p)} style={styles.iconBtn} hitSlop={8}>
           <IconTrash color={P.muted} />
         </TouchableOpacity>
-      </View>
+      </TouchableOpacity>
     );
   };
 
@@ -195,6 +201,12 @@ export default function ProductsScreen({ toast }) {
         visible={modalVisible}
         onClose={() => setModalVisible(false)}
         onSubmit={addProduct}
+      />
+
+      <ProductDetailModal
+        visible={!!selected}
+        product={selected}
+        onClose={() => setSelected(null)}
       />
     </View>
   );

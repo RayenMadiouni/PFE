@@ -10,6 +10,7 @@ import {
 import { useAdminPalette } from '../adminTheme';
 import { api } from '../api/client';
 import AddClientModal from '../components/AddClientModal';
+import ClientDetailModal from '../components/ClientDetailModal';
 import { IconPlus, IconTrash } from '../components/icons';
 import { Card, EmptyState, OfflineBanner, SearchBar } from '../components/ui';
 import { confirmAction } from '../utils/confirm';
@@ -24,12 +25,13 @@ export default function ClientsScreen({ toast }) {
   const [loading, setLoading] = useState(false);
   const [offline, setOffline] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
+  const [selected, setSelected] = useState(null);
 
   const load = useCallback(async (notify) => {
     setLoading(true);
     try {
       const data = await api.getClients();
-      setClients(data || []);
+      setClients([...(data || [])].reverse());
       setOffline(false);
       if (notify) toast.show('Clients actualisés');
     } catch (e) {
@@ -97,7 +99,11 @@ export default function ClientsScreen({ toast }) {
     const isB2b = c.segment === 'B2B';
 
     return (
-      <View style={[styles.rowItem, { backgroundColor: P.card, borderColor: P.cardLine }]}>
+      <TouchableOpacity
+        style={[styles.rowItem, { backgroundColor: P.card, borderColor: P.cardLine }]}
+        onPress={() => setSelected(c)}
+        activeOpacity={0.7}
+      >
         <View style={[styles.tile, { backgroundColor: P.field, borderColor: P.cardLine }]}>
           <Text style={[styles.tileText, { color: P.accentIcon }]}>{initials}</Text>
         </View>
@@ -132,7 +138,7 @@ export default function ClientsScreen({ toast }) {
         <TouchableOpacity onPress={() => deleteClient(c)} style={styles.iconBtn} hitSlop={8}>
           <IconTrash color={P.muted} />
         </TouchableOpacity>
-      </View>
+      </TouchableOpacity>
     );
   };
 
@@ -226,6 +232,12 @@ export default function ClientsScreen({ toast }) {
         visible={modalVisible}
         onClose={() => setModalVisible(false)}
         onSubmit={addClient}
+      />
+
+      <ClientDetailModal
+        visible={!!selected}
+        client={selected}
+        onClose={() => setSelected(null)}
       />
     </View>
   );

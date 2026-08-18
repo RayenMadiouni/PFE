@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "SmartPredict",
+    "name": "HNCDCOMMERCE",
     "slug": "smartpredict",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -18,7 +18,7 @@
       }
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/Screenshot 2026-08-17 183425.png"
     }
   }
 }
